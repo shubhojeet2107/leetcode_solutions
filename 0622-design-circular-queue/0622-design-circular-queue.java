@@ -1,50 +1,46 @@
-class MyCircularQueue {
+public class MyCircularQueue {
     int[] queue;
-    int front;
-    int size;
-    int capacity;
+    int front; int rear; int size;
 
-    public MyCircularQueue(int k) {
+    MyCircularQueue(int k) {
         queue = new int[k];
-        front = 0;
-        size = 0;
-        capacity = k;
     }
-    
-    public boolean enQueue(int value) {
-        if(isFull()) return false;
 
-        int rear = (front + size) % capacity;
-        queue[rear] = value;
-        size++;
-        return true;
-    }
-    
-    public boolean deQueue() {
-        if(isEmpty()) return false;
-
-        front = (front + 1) % capacity;
-        size--;
-        return true;
-    }
-    
-    public int Front() {
+    int Front(){
         if(isEmpty()) return -1;
         return queue[front];
     }
-    
-    public int Rear() {
-        if(isEmpty()) return -1;
-        int rear = (front + size - 1) % capacity;
-        return queue[rear];
+
+    int Rear(){
+        if (isEmpty()) return -1;
+        return queue[(rear - 1 + queue.length) % queue.length];
     }
-    
-    public boolean isEmpty() {
+
+    boolean isEmpty(){
         return size == 0;
     }
-    
-    public boolean isFull() {
-        return size == capacity;
+
+    boolean isFull(){
+        return size == queue.length;
+    }
+
+    boolean enQueue(int value){
+        if(isFull()) return false;
+
+        queue[rear++] = value;
+        size++;
+        rear = (rear % queue.length);
+        return true;
+    }
+
+    boolean deQueue(){
+        if(isEmpty()) return false;
+
+        queue[front] = -1;
+        front++;
+        size--;
+        front = (front%queue.length);
+        return true;
     }
 }
 
