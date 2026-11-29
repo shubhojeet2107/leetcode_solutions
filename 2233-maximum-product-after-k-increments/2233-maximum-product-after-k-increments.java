@@ -1,5 +1,5 @@
 class Solution {
-    public int maximumProduct(int[] nums, int k) {
+    public static int maximumProduct(int[] nums, int k){
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
         for(int i=0; i<nums.length; i++){
             minHeap.offer(nums[i]);
@@ -17,7 +17,7 @@ class Solution {
             int num = minHeap.poll();
             result = (int) ((long) result * num % mod);
         }
-
+        
         return result;
     }
 }
