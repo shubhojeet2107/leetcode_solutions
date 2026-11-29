@@ -1,5 +1,5 @@
 class Solution {
-    public boolean validateStackSequences(int[] pushed, int[] popped) {
+    public static boolean validateStackSequences(int[] pushed, int[] popped) {
         Stack<Integer> stack = new Stack<>();
         int j = 0;
 
@@ -14,10 +14,12 @@ class Solution {
 
         while(!stack.isEmpty()){
             if(stack.peek() != popped[j]) return false;
-            stack.pop();
-            j++;
+            else{
+                stack.pop();
+                j++;
+            }
         }
-
-        return true;
+        
+        return stack.isEmpty();
     }
 }
