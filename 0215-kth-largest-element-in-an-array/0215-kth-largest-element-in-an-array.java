@@ -1,19 +1,16 @@
 class Solution {
     public int findKthLargest(int[] nums, int k) {
-        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
-
+        PriorityQueue<Integer> queue = new PriorityQueue<>();
         for(int i=0; i<nums.length; i++){
-            pq.offer(nums[i]);
+            queue.offer(nums[i]);
         }
 
-        int count = 0;
-        while(!pq.isEmpty()){
-            int num = pq.poll();
-            count++;
-
-            if(count == k) return num;
+        int num = (nums.length - k);
+        while(num > 0){
+            queue.poll();
+            num--;
         }
 
-        return -1;
+        return queue.poll();
     }
 }
